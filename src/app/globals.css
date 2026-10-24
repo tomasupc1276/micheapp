@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+/* Paleta tomada de los diseños: fondo azul muy oscuro + acento azul */
+@theme {
+  --color-bg: #0a0e17;
+  --color-surface: #111726;
+  --color-surface-2: #161d2f;
+  --color-line: #1f2a42;
+  --color-primary: #4b7bff;
+  --color-primary-soft: rgba(75, 123, 255, 0.16);
+  --color-ink: #eef2ff;
+  --color-muted: #8a94ab;
+  --color-danger: #ff4d6d;
+  --color-warn: #f5a524;
+  --color-ok: #34d399;
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html,
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-sans);
+  overscroll-behavior-y: none;
+}
+
+/* Campos de formulario con el estilo oscuro de la app */
+.input {
+  width: 100%;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-line);
+  border-radius: 0.75rem;
+  padding: 0.85rem 1rem 0.85rem 2.75rem;
+  color: var(--color-ink);
+  outline: none;
+}
+.input::placeholder {
+  color: #5d6a86;
+}
+.input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-soft);
+}
+/* Variante sin ícono a la izquierda */
+.input.input--plain {
+  padding-left: 1rem;
+}
+
+/* Respeta la zona segura de iPhone en la barra inferior */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Estilos para cuando el usuario imprime o guarda como PDF */
+@media print {
+  /* Ocultamos la barra de navegación y los botones */
+  nav, button, .no-print {
+    display: none !important;
+  }
+  
+  /* Fondo blanco y texto negro para ahorrar tinta */
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  
+  /* Quitamos los márgenes del contenedor principal */
+  main, .relative.mx-auto {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  /* Ajustamos las tarjetas para que se vean bien en papel */
+  .bg-surface, .bg-surface-2 {
+    background: white !important;
+    border: 1px solid #ddd !important;
+  }
+  
+  .text-primary {
+    color: #000 !important;
+  }
+}
