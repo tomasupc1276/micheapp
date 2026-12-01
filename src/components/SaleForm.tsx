@@ -183,24 +183,31 @@ export default function SaleForm({
         ))}
       </div>
 
-      {/* Mesas */}
+      {/* Mesas (Selector Desplegable) */}
       {tipo === "mesa" && (
         <div>
-          <p className="mb-2 text-xs font-medium tracking-wide text-muted">{esAdmin ? "MESA" : "MESA ASIGNADA"}</p>
-          <div className="flex flex-wrap gap-2">
-            {Array.from({ length: totalMesas }, (_, i) => i + 1).map((n) => (
-              <button
-                key={n}
-                type="button"
-                onClick={() => setMesa(n)}
-                aria-pressed={mesa === n}
-                className={`rounded-full border px-4 py-2 text-sm font-medium transition ${
-                  mesa === n ? "border-primary bg-primary-soft text-primary" : "border-line bg-surface-2 text-ink/80"
-                }`}
-              >
-                Mesa {n}
-              </button>
-            ))}
+          <p className="mb-2 text-xs font-medium tracking-wide text-muted">
+            {esAdmin ? "MESA" : "MESA ASIGNADA"}
+          </p>
+          <div className="relative">
+            <select
+              value={mesa}
+              onChange={(e) => setMesa(Number(e.target.value))}
+              className="input input--plain appearance-none w-full cursor-pointer pr-10"
+            >
+              {Array.from({ length: totalMesas }, (_, i) => i + 1).map((n) => (
+                <option key={n} value={n}>
+                  Mesa {n}
+                </option>
+              ))}
+            </select>
+            
+            {/* Flecha visual personalizada para el select */}
+            <div className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-muted">
+              <svg className="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </div>
           </div>
         </div>
       )}
